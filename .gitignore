@@ -5,9 +5,7 @@ next-env.d.ts
 .env*
 .vercel
 
-# Kept on this computer only: phone number, audit client names, unedited photos, old version
-/Nishika_CV-1.pdf
+# Kept on this computer only: audit client names, old version
 /PLAN.md
-/photos-original
 /previous-version.zip
 .claude
