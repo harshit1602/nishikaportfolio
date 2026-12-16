@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-ground: #0c1513;
+  --color-panel: #13201c;
+  --color-raise: #1a2a25;
+  --color-line: #2a3d36;
+  --color-text: #e8eee9;
+  --color-soft: #a3b5ac;
+  --color-up: #35b877;
+  --color-down: #f0654f;
+  --font-sans: var(--font-archivo), "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-ground); color: var(--color-text); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { font-stretch: 112%; font-weight: 650; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  ::selection { background: var(--color-up); color: var(--color-ground); }
+  :focus-visible { outline: 2px solid var(--color-up); outline-offset: 3px; }
+  button, summary { cursor: pointer; }
+}
+
+:root { --gutter: 0rem; --side: 1.25rem; }
+@media (min-width: 64rem) { :root { --gutter: 2.75rem; --side: clamp(2.5rem, 4vw, 4.5rem); } }
+
+/* ---- Workbook frame ---- */
+.rows { counter-reset: row; }
+.rows > i { counter-increment: row; display: block; height: 2.5rem; border-bottom: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent); font-style: normal; text-align: center; line-height: 2.5rem; }
+.rows > i::before { content: counter(row); }
+
+/* Excel's selection: draws itself around a title, with the fill handle in the corner. */
+.select { position: relative; display: inline-block; padding: 0.3em 0.45em 0.24em; }
+.select::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--color-up); clip-path: inset(0 100% 100% 0); transition: clip-path 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) 0.1s; }
+.select::after { content: ""; position: absolute; right: -4px; bottom: -4px; width: 9px; height: 9px; background: var(--color-up); border: 1px solid var(--color-ground); scale: 0; transition: scale 0.25s 0.75s; }
+.in .select::before { clip-path: inset(0); }
+.in .select::after { scale: 1; }
+
+.btn { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0.2rem 1.3rem 0; font-weight: 600; background: var(--color-up); color: #06110d; border: 1px solid var(--color-up); transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+.btn:hover { background: #4bcb8b; }
+.btn.quiet { background: color-mix(in srgb, var(--color-ground) 70%, transparent); color: var(--color-text); border-color: #4b6459; }
+.btn.quiet:hover { border-color: var(--color-up); color: var(--color-up); }
+
+.grid-table { width: 100%; border-collapse: collapse; background: var(--color-panel); }
+.grid-table th, .grid-table td { border: 1px solid var(--color-line); padding: 0.7rem 0.9rem 0.6rem; text-align: left; vertical-align: top; line-height: 1.4; }
+.grid-table thead th { background: var(--color-raise); font-weight: 600; color: var(--color-soft); }
+
+/* ---- Motion ---- */
+.ticker { display: flex; width: max-content; animation: ticker 48s linear infinite; }
+.ticker:hover { animation-play-state: paused; }
+@keyframes ticker { to { translate: -50% 0; } }
+
+.candle { transform-origin: bottom; scale: 1 0; transition: scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i) * 45ms); }
+.in .candle { scale: 1 1; }
+.wide { transform-origin: left; scale: 0 1; transition: scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i, 0) * 120ms + 0.15s); }
+.in .wide { scale: 1 1; }
+.mark { scale: 0; transition: scale 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); transition-delay: calc(var(--i) * 160ms + 0.3s); }
+.in .mark { scale: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker { animation: none; }
+  .select::before, .select::after, .candle, .wide, .mark { transition: none; }
+}
+@media print { @page { size: A4; margin: 12mm; } html { background: #fff; } }
+
+/* Spreadsheet selection in Skills: rows share one height, so it is placed by row number from the bottom. */
+.skill-grid { --cell: 3.9rem; grid-template-rows: auto; grid-auto-rows: var(--cell); }
+.selection {
+  position: absolute; width: 33.334%; height: var(--cell); bottom: calc((4 - var(--row)) * var(--cell)); border: 2px solid #6fe0a6;
+  transition: left 0.2s cubic-bezier(0.2, 0.7, 0.1, 1), bottom 0.2s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.selection::after { content: ""; position: absolute; right: -5px; bottom: -5px; width: 9px; height: 9px; background: #6fe0a6; border: 1px solid var(--color-ground); }
+
+/* Photo carousel */
+.reel { scrollbar-width: none; scroll-snap-type: x mandatory; padding-inline: calc(50% - var(--w) / 2); --w: min(68vw, 21rem); }
+.reel[data-drag] { scroll-snap-type: none; cursor: grabbing; }
+.reel > li { width: var(--w); flex: none; scroll-snap-align: center; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .selection { transition: none; } }
+
+/* ---- Opening animation ---- */
+.opening { animation: opening-safety 0s 8s forwards; } /* clears the screen if scripts never start */
+@keyframes opening-safety { to { visibility: hidden; } }
+.opening-box { --fill: 0; --frame: 1; }
+.opening-box::before {
+  content: ""; position: absolute; inset: 0; opacity: var(--frame); border: 2px solid var(--color-up);
+  background: color-mix(in srgb, var(--color-up) calc(var(--fill) * 100%), var(--color-ground));
+}
+.opening-box::after { content: ""; position: absolute; right: -6px; bottom: -6px; width: 12px; height: 12px; opacity: var(--frame); background: var(--color-up); border: 2px solid var(--color-ground); }
+/* Matches the Home headline, so the name can land on it without a jump */
+.opening-word { display: inline-block; line-height: normal; transform-origin: 0 0; font-weight: 700; font-stretch: 112%; letter-spacing: -0.035em; }
+.opening-caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: var(--color-text); }
+@media (prefers-reduced-motion: reduce) { .opening { display: none; } }
+@media print { .opening { display: none; } }
+
+/* ---- Scroll moments ---- */
+/* --p is written by useScrollVar. Without scripts it stays at 1, so everything is simply in place. */
+.grow-on-scroll { transform-origin: bottom; scale: 1 clamp(0, calc(var(--p, 1) * 6 - var(--i)), 1); }
+@media (min-width: 64rem) {
+  .from-left { translate: calc((1 - var(--p, 1)) * -22%) 0; }
+  .from-right { translate: calc((1 - var(--p, 1)) * 22%) 0; }
+}
+.slide-up { animation: slide-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes slide-up { from { opacity: 0; translate: 0 14px; } }
+.fill-in { display: inline-block; opacity: 0; translate: 0 8px; transition: opacity 0.4s, translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i) * 55ms + 0.2s); }
+.in .fill-in { opacity: 1; translate: 0 0; }
+
+/* Your call */
+.btn.light { background: var(--color-text); border-color: var(--color-text); color: #06110d; }
+.btn.light:hover { background: #9df0c4; border-color: #9df0c4; }
+.btn.outline-light { background: none; border-color: #7fb79b; color: var(--color-text); }
+.btn.outline-light:hover { border-color: var(--color-text); }
+.btn.call { min-height: 4rem; padding-inline: 1.9rem; font-size: 1.35rem; }
+.pop { transform-origin: center; animation: pop 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) backwards; animation-delay: calc(var(--i) * 190ms); }
+@keyframes pop { from { scale: 1 0; } }
+.unknown { animation: unknown 1.8s ease-in-out infinite alternate; }
+@keyframes unknown { from { opacity: 0.35; } }
+
+/* Certificate stack: the matching negative margins let all cards leave the screen together */
+.stack { --strip: 3.5rem; --first: 4.5rem; }
+@media (min-width: 64rem) { .stack { --first: 6.5rem; } }
+.stack > li { top: calc(var(--first) + var(--i) * var(--strip)); margin-bottom: calc(var(--left) * var(--strip)); }
+.stack > li + li { margin-top: calc((var(--left) + 1) * var(--strip) * -1 + 1.25rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-up, .pop, .unknown { animation: none; }
+  .fill-in { transition: none; }
+}

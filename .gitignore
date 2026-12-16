@@ -1,0 +1,13 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.vercel
+
+# Kept on this computer only: phone number, audit client names, unedited photos, old version
+/Nishika_CV-1.pdf
+/PLAN.md
+/photos-original
+/previous-version.zip
+.claude
