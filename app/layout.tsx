@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   title: { default: "Nishika Kansal | Equity research and audit", template: "%s | Nishika Kansal" },
   description,
   openGraph: { title: "Nishika Kansal", description, type: "website" },
+  verification: { google: "6XzMOo8H2M72nHmNYehlXkFlv5eDd_4ExIb0p9M45JU" },
 };
 export const viewport: Viewport = { themeColor: "#0c1513" };
 
