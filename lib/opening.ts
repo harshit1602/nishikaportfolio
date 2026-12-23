@@ -4,4 +4,6 @@ export const opening = {
   ready: false,
   /** The sheet has started to break apart, so the particles can form. */
   revealed: false,
+  /** Set after the first showing, so coming back from a project page goes straight to Home. A refresh plays it again. */
+  played: false,
 };

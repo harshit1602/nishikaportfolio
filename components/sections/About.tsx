@@ -15,7 +15,7 @@ const stats = [
 export function About() {
   const { role, setRole } = useSite();
   return (
-    <Section id="about" title="About" intro="I started with charts and stock prices. Then I joined an audit team and saw how the numbers behind them get checked." note="about">
+    <Section id="about" title="About" intro="I’m a finance student at IMT Ghaziabad. I started with charts and stock prices, then joined an audit team and saw how the numbers get checked." note="about">
       <div className="grid gap-10 xl:grid-cols-2 xl:gap-8">
         <div>
           <h3 className="text-xl">Key statistics</h3>

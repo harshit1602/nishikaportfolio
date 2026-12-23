@@ -127,3 +127,13 @@
   .slide-up, .pop, .unknown { animation: none; }
   .fill-in { transition: none; }
 }
+
+/* ---- Project pages ---- */
+.study { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+.study > :is(p, ol) { max-width: 43rem; font-size: 1.125rem; }
+.study > h2 { margin-top: 2.6rem; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+.study > h2:first-child { margin-top: 0; }
+.study h3 { margin-top: 0.9rem; font-size: 1.3rem; }
+.study h3 + p { margin-top: 0.3rem; }
+.study ol { list-style: decimal; padding-left: 1.4rem; display: grid; gap: 0.5rem; }
+.study > .small { font-size: 0.95rem; color: var(--color-soft); }

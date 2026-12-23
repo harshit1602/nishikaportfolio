@@ -63,15 +63,16 @@ function layOut(W: number, H: number): Cell[] {
 }
 
 export function Opening() {
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(() => opening.played);
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const caret = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    if (opening.played) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      opening.revealed = true;
+      opening.revealed = opening.played = true;
       setDone(true);
       return;
     }
@@ -204,7 +205,7 @@ export function Opening() {
     };
 
     const finish = () => {
-      opening.revealed = true;
+      opening.revealed = opening.played = true;
       showIntro(null);
       setDone(true);
     };

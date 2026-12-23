@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { auditWork, certifications, education, person } from "@/content/profile";
 
-export const metadata: Metadata = { title: "Résumé" };
+export const metadata: Metadata = {
+  title: "Résumé: equity research and audit internships",
+  description: "Résumé of Nishika Kansal: PGDM at IMT Ghaziabad, CFA Program Level I passed, NISM Series XV and VIII cleared, audit internship at CRA & Associates.",
+  alternates: { canonical: "/resume" },
+};
 
 const Block = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="mt-5 grid gap-x-8 border-t-2 border-[#111c18] pt-2 sm:grid-cols-[9rem_1fr] print:mt-3.5 print:grid-cols-[9rem_1fr]">
@@ -21,6 +26,7 @@ export default function Resume() {
   return (
     <div className="min-h-svh bg-white text-[#111c18] [color-scheme:light]">
       <main className="mx-auto max-w-[52rem] px-6 py-12 text-[0.95rem] leading-snug print:max-w-none print:p-0 print:text-[10pt]">
+        <Link href="/" className="mb-6 inline-block underline underline-offset-4 print:hidden">Back to the portfolio</Link>
         <h1 className="text-4xl">{person.name}</h1>
         <p className="mt-2">{person.email} &nbsp; linkedin.com/in/nishika-kansal-b3a041288</p>
         <p className="mt-2 max-w-2xl">PGDM student seeking a 2027 summer internship in equity research. Experience in audit and stock analysis.</p>

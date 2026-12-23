@@ -1,9 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Reveal, Section } from "@/components/frame/Section";
 import { hasWebGL, useCalm } from "@/components/three/Backdrop";
+import { studies } from "@/lib/site";
 import { calls, lenders, ratios, ratioText } from "@/content/profile";
 
 const SheetChart = dynamic(() => import("@/components/three/SheetChart"), { ssr: false });
@@ -19,6 +21,11 @@ const Brief = ({ rows }: { rows: [string, string][] }) => (
   </dl>
 );
 
+/** Text names the page it opens, which helps readers and search engines alike. */
+const More = ({ i, children }: { i: number; children: React.ReactNode }) => (
+  <Link href={studies[i].path} className="font-semibold text-up underline underline-offset-4">{children}</Link>
+);
+
 const patterns = [
   { name: "Hammer", right: 6, of: 6 },
   { name: "Marubozu", right: 18, of: 21 },
@@ -28,7 +35,7 @@ const patterns = [
 function Predictions() {
   return (
     <article className="border border-line bg-panel">
-      <header className="border-b border-line bg-raise px-5 pt-4 pb-3"><h3 className="text-2xl">Predicting stock price movements</h3></header>
+      <header className="border-b border-line bg-raise px-5 pt-4 pb-3"><h3 className="text-2xl">Stock price prediction with candlestick patterns</h3></header>
       <Brief rows={[
         ["Question", "Can technical and fundamental analysis call a price move two months ahead?"],
         ["Method", "Three months of research and 40 predictions, checked against what the market did."],
@@ -71,7 +78,10 @@ function Predictions() {
           </ul>
         </div>
       </Reveal>
-      <p className="border-t border-line px-5 pt-3 pb-2.5 text-[0.95rem] text-soft">Academic research, not investment advice.</p>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-line px-5 pt-4 pb-3.5 lg:px-10">
+        <More i={0}>Read the candlestick pattern project</More>
+        <p className="text-[0.95rem] text-soft">Academic research, not investment advice.</p>
+      </div>
     </article>
   );
 }
@@ -91,7 +101,7 @@ function Lenders() {
 
   return (
     <article className="border border-line bg-panel">
-      <header className="border-b border-line bg-raise px-5 pt-4 pb-3"><h3 className="text-2xl">HDFC, ICICI and IDFC compared</h3></header>
+      <header className="border-b border-line bg-raise px-5 pt-4 pb-3"><h3 className="text-2xl">HDFC, ICICI and IDFC ratio analysis</h3></header>
       <Brief rows={[
         ["Question", "Which of three Finnifty lenders is in the best financial shape?"],
         ["Method", "Three months comparing profitability, liquidity, efficiency and leverage ratios."],
@@ -127,6 +137,7 @@ function Lenders() {
           </div>
         </div>
       </div>
+      <p className="border-t border-line px-5 pt-4 pb-3.5 lg:px-10"><More i={1}>Read the full HDFC, ICICI and IDFC ratio analysis</More></p>
     </article>
   );
 }

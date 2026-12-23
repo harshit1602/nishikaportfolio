@@ -97,19 +97,19 @@ export const education = [
 export const certifications = [
   { title: "Passed Level I of the CFA Program", by: "CFA Institute", year: "2025" },
   { title: "Certified Pro Trader", by: "ICFM, September 2024 to March 2025", year: "2025" },
-  { title: "Equity Derivatives, Series VIII", by: "Cleared, NISM", year: "2024" },
-  { title: "Research Analyst, Series XV", by: "Cleared, NISM", year: "2023", id: "NISM-202300198604" },
+  { title: "NISM Series VIII: Equity Derivatives", by: "Cleared, National Institute of Securities Markets", year: "2024" },
+  { title: "NISM Series XV: Research Analyst", by: "Cleared, National Institute of Securities Markets", year: "2023", id: "NISM-202300198604" },
   { title: "Financial Valuation and Modelling", by: "Internshala Trainings", year: "2022", id: "FAB1ACDC-FB1F-5EC4-FC41-0084C78FE3AF" },
 ];
 
 /** Carousel photos, in order. Files live in public/interests. */
 export const photos = [
-  { file: "viewpoint", alt: "Nishika at a hilltop viewpoint above a town and forested hills" },
-  { file: "waterfall", alt: "Nishika with one arm raised beside a small waterfall" },
+  { file: "viewpoint", alt: "Nishika Kansal at a hilltop viewpoint above a town and forested hills" },
+  { file: "waterfall", alt: "Nishika Kansal with one arm raised beside a small waterfall" },
   { file: "pasta", alt: "A plate of spaghetti with olives, cheese and garlic bread" },
   { file: "running", alt: "Nishika running across a misty meadow" },
   { file: "green-wall", alt: "Nishika standing in front of a plant-covered stone wall" },
-  { file: "cafe", alt: "Nishika holding a drink at a café table" },
+  { file: "cafe", alt: "Nishika Kansal holding a drink at a café table" },
   { file: "mist", alt: "Nishika on a foggy forest road" },
   { file: "path", alt: "A paved path winding through trees" },
   { file: "meadow", alt: "Nishika standing in an open meadow below dark hills" },

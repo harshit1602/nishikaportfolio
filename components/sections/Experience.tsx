@@ -13,7 +13,7 @@ export function Experience() {
   const halves = useRef<HTMLDivElement>(null);
   useScrollVar(halves, 1, 0.45);
   return (
-    <Section id="experience" title="Experience" intro="One internship on each side of the numbers: first the market, then the audit." note="experience" layout="wide">
+    <Section id="experience" title="Experience" intro="Two finance internships, one on each side of the numbers: first the market, then the audit." note="experience" layout="wide">
       <div ref={halves} className="grid overflow-x-clip lg:grid-cols-2">
         <Reveal as="article" className="from-left flex flex-col border border-line bg-panel">
           <header className="px-5 pt-7 lg:px-9 lg:pt-10">

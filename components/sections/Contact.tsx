@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Section } from "@/components/frame/Section";
 import { person } from "@/content/profile";
+import { studies } from "@/lib/site";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -28,7 +30,11 @@ export function Contact() {
             <button type="button" onClick={copy} className="py-1 text-up underline underline-offset-4">{copied ? "Copied" : "Copy address"}</button>
           </p>
         </div>
-        <p className="text-[0.95rem] text-soft">{person.name}, 2026</p>
+        <footer className="flex flex-wrap gap-x-7 gap-y-2 text-[0.95rem] text-soft">
+          <span>{person.name}, 2026</span>
+          {studies.map((s) => <Link key={s.path} href={s.path} className="underline underline-offset-4 hover:text-text">{s.short}</Link>)}
+          <Link href="/resume" className="underline underline-offset-4 hover:text-text">Résumé as a web page</Link>
+        </footer>
       </div>
     </Section>
   );

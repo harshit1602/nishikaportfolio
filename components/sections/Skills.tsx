@@ -25,7 +25,7 @@ export function Skills() {
   };
 
   return (
-    <Section id="skills" title="Skills" intro="A live sheet. Select any cell and the formula bar shows where I learned or used that skill." note="skills" layout="wide">
+    <Section id="skills" title="Skills" intro="Equity research, financial analysis and audit skills in a live sheet. Select any cell to see where I learned or used it." note="skills" layout="wide">
       <div className="border border-line bg-panel">
         <div className="flex items-stretch border-b border-line bg-raise">
           <div className="grid w-12 shrink-0 place-items-center border-r border-line pt-0.5 font-semibold lg:w-16">{LETTERS[c]}{r + 1}</div>
